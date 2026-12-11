@@ -21,7 +21,7 @@ network:
 junctions:
   - id: GS_cluster_1690962129_2373663215_2373663216_968511708
     name: K1_SalimDervisoglu_Bati
-  - id: GS_1295374356
+  - id: GS_cluster_1295374356_2042981016_968511734
     name: K2_D100
   - id: GS_cluster_11599236585_11599236586_2247600934_9650156336
     name: K3_SalimDervisoglu_Dogu

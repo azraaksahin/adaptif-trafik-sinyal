@@ -1,4 +1,4 @@
-eclipse-sumo==1.21.0
-traci==1.21.0
+eclipse-sumo==1.29.0
+traci==1.29.0
 confluent-kafka==2.6.0
 PyYAML==6.0.2
