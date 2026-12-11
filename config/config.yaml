@@ -10,14 +10,21 @@ kafka:
     applied: signal-applied       # SUMO runner -> ClickHouse (uygulanan karar + gecikme)
 
 network:
-  net_file: /sumo/net/map.net.xml          # TODO: OSM'den üretilecek
+  net_file: /sumo/net/map.net.xml          # sumo/build_net.py ile üretilir (İzmit merkez)
   tls_programs_file: /sumo/tls/programs.add.xml
   step_length: 1.0                          # saniye
   sim_duration: 3600                        # saniye
   realtime_factor: 0                        # 0 = olabildiğince hızlı, 1 = gerçek zamanlı
 
-# SUMO'daki trafik ışığı ID'leri (harita seçilince doldurulacak, en az 3)
-junctions: []
+# SUMO'daki trafik ışığı ID'leri (en az 3). "name" dashboard ve raporda görünen kısa ad.
+# Batıdan doğuya: Salim Dervişoğlu Cd - D100 kavşağı - Salim Dervişoğlu Cd (doğu)
+junctions:
+  - id: GS_cluster_1690962129_2373663215_2373663216_968511708
+    name: K1_SalimDervisoglu_Bati
+  - id: GS_1295374356
+    name: K2_D100
+  - id: GS_cluster_11599236585_11599236586_2247600934_9650156336
+    name: K3_SalimDervisoglu_Dogu
 
 # Her kavşakta önceden tanımlı sinyal planları (programs.add.xml içindeki programID'ler)
 plans:
