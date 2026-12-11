@@ -1,0 +1,44 @@
+# Tüm servislerin ortak yapılandırması. Kodun içine değer gömülmez; buradan okunur.
+# Farklı bir harita için yalnızca "network" ve "junctions" bölümlerini değiştirmek yeterli olmalı.
+
+kafka:
+  bootstrap_servers: kafka:9092
+  topics:
+    raw: traffic-raw              # SUMO -> Spark   (her adımda kavşak ölçümleri)
+    metrics: junction-metrics     # Spark -> Karar servisi + ClickHouse (pencereli göstergeler)
+    commands: signal-commands     # Karar servisi -> SUMO runner (plan değiştir)
+    applied: signal-applied       # SUMO runner -> ClickHouse (uygulanan karar + gecikme)
+
+network:
+  net_file: /sumo/net/map.net.xml          # TODO: OSM'den üretilecek
+  tls_programs_file: /sumo/tls/programs.add.xml
+  step_length: 1.0                          # saniye
+  sim_duration: 3600                        # saniye
+  realtime_factor: 0                        # 0 = olabildiğince hızlı, 1 = gerçek zamanlı
+
+# SUMO'daki trafik ışığı ID'leri (harita seçilince doldurulacak, en az 3)
+junctions: []
+
+# Her kavşakta önceden tanımlı sinyal planları (programs.add.xml içindeki programID'ler)
+plans:
+  default: fixed
+  options: [fixed, main_priority, side_priority]
+
+spark:
+  window_seconds: 30
+  slide_seconds: 10
+  watermark_seconds: 20
+
+decision:
+  # Yoğunluk düzeyleri kuyruk uzunluğuna göre (araç sayısı)
+  queue_thresholds:
+    medium: 8
+    high: 15
+  hysteresis: 3                 # düzey düşerken eşiğin bu kadar altına inmeli
+  consecutive_windows: 3        # yüksek yoğunluk kaç ardışık pencere sürmeli
+  min_control_interval: 60      # iki plan değişimi arası en az simülasyon saniyesi
+
+experiment:
+  control_mode: adaptive        # fixed | adaptive
+  scenario: normal              # normal | surge | lane_closure
+  seeds: [11, 22, 33]

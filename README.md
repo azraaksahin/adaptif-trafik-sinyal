@@ -1,0 +1,74 @@
+# Gerçek Zamanlı Büyük Veri Tabanlı Adaptif Trafik Sinyal Kontrol Sistemi
+
+Gerçek bir kentsel yol ağında (OpenStreetMap → SUMO), en az üç bağlantılı sinyalize kavşaktan
+gelen trafik verisini Kafka + Spark Structured Streaming ile gerçek zamanlı işleyip, eşik tabanlı
+bir karar servisiyle sinyal planlarını uyarlayan prototip sistem.
+
+## Mimari
+
+```
+SUMO (TraCI) ── sumo-runner ──► Kafka: traffic-raw
+                                      │
+                                      ▼
+                            Spark Structured Streaming
+                                      │
+                                      ▼
+                           Kafka: junction-metrics ──► ClickHouse ──► Grafana
+                                      │
+                                      ▼
+                               decision (eşik + hysteresis)
+                                      │
+                                      ▼
+                           Kafka: signal-commands ──► sumo-runner (setProgram)
+                                                          │
+                                                          ▼
+                                             Kafka: signal-applied ──► ClickHouse
+```
+
+| Servis | Görev |
+|---|---|
+| `sumo-runner` | SUMO'yu TraCI ile yürütür, ölçümleri yayınlar, gelen planları uygular |
+| `kafka` / `kafka-init` | Mesaj kuyruğu; topic'ler açıkça oluşturulur |
+| `spark` | Kavşak başına pencereli göstergeler (kuyruk, bekleme, hız, doluluk) |
+| `decision` | Düşük/orta/yüksek düzey, ardışık pencere, hysteresis, min. kontrol aralığı |
+| `clickhouse` | Kafka motoru ile göstergeleri ve kararları zaman serisi olarak saklar |
+| `grafana` | Canlı dashboard |
+
+## Kurulum
+
+Gereksinim: Docker Desktop (Docker Compose v2).
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+Grafana: http://localhost:3000
+
+## Yapılandırma
+
+Tüm parametreler `config/config.yaml` ve `.env` içindedir (topic adları, eşikler, pencere
+boyutları, kavşak ID'leri, senaryo, seed). Başka bir harita için `sumo/` altındaki ağ ve rota
+dosyalarını değiştirip `config.yaml` içindeki `network` ve `junctions` alanlarını güncellemek yeterlidir.
+
+## Deneyler
+
+Her senaryo (normal, surge, lane_closure) hem `CONTROL_MODE=fixed` hem `CONTROL_MODE=adaptive`
+ile, en az üç farklı seed ile çalıştırılır. _(Koşturma betiği eklenecek.)_
+
+## Klasör yapısı
+
+```
+config/          ortak yapılandırma
+sumo/            ağ, rotalar, senaryolar, sinyal planları
+services/        sumo_runner, spark_job, decision
+clickhouse/      şema
+grafana/         datasource ve dashboard provisioning
+experiments/     deney betikleri ve çıktılar
+docs/            rapor ve diyagramlar
+```
+
+## Kullanılan üçüncü taraf araçlar
+
+SUMO, OpenStreetMap, Apache Kafka, Apache Spark, ClickHouse, Grafana, Docker,
+confluent-kafka (Python), PyYAML.

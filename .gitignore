@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+
+# SUMO çıktıları
+experiments/output/
+*.out.xml
+sumo/**/*.log
+
+# OSM ham indirmeleri büyük olabilir
+sumo/net/*.osm
+sumo/net/*.osm.xml
