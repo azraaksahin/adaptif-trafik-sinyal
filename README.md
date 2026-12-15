@@ -76,7 +76,7 @@ Senaryolar `sumo/scenarios/` altındadır; her biri tek başına `sumo -c sumo/s
 | Senaryo | Açıklama |
 |---|---|
 | `normal` | Gün içi olağan yoğunluk (~2360 araç/saat) |
-| `surge` | 1200-2400 s arasında Salim Dervişoğlu aksında (K1, K3) talep 2 katına çıkar |
+| `surge` | 1200-2400 s arasında Salim Dervişoğlu aksında (K1, K3) talep 1,5 katına çıkar |
 | `lane_closure` | 1200-2400 s arasında K2 çıkışında bir şerit kapanır, açık şeritte hız 20 km/s'e düşer |
 
 Her senaryo (normal, surge, lane_closure) hem `CONTROL_MODE=fixed` hem `CONTROL_MODE=adaptive`

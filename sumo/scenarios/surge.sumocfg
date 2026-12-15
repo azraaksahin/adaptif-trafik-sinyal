@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Yoğunluk artışı: 1200-2400 s arasında Salim Dervişoğlu aksında (K1, K3) talep 2 katına çıkar.
+<!-- Yoğunluk artışı: 1200-2400 s arasında Salim Dervişoğlu aksında (K1, K3) talep 1,5 katına çıkar.
      Çalıştırma (proje kökünden): sumo -c sumo/scenarios/surge.sumocfg ve seed parametresi
      sumo_runner seed, süre ve çıktı dosyalarını komut satırından verir. -->
 <configuration>

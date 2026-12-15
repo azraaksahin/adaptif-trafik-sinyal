@@ -57,7 +57,7 @@ DEMAND_SCALE = 0.4  # 0.4: normal senaryo akıcı; ~0.55 üstünde sabit planlar
 # Yoğunluk artışı (surge): bu zaman aralığında, ana aks kavşaklarından geçen akışlar çarpılır
 SURGE_BEGIN = 1200
 SURGE_END = 2400
-SURGE_FACTOR = 2.0
+SURGE_FACTOR = 1.5   # 2.0 ve 1.75 ile sabit planlarda ağ kilitlenip toparlanmıyordu
 # Artışın uygulanacağı kavşaklar (config'deki "name" alanı)
 SURGE_JUNCTIONS = ["K1_SalimDervisoglu_Bati", "K3_SalimDervisoglu_Dogu"]
 
