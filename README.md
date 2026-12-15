@@ -40,6 +40,7 @@ Gereksinim: Docker Desktop (Docker Compose v2).
 
 Seçilen konum: **İzmit merkez**, D100 ile Oramiral Salim Dervişoğlu Caddesi aksı üzerindeki 3 bağlantılı sinyalize kavşak (OpenStreetMap). Ağı yeniden üretmek için: `python sumo/build_net.py` (SUMO gerekir).
 Rota dosyalarını (`sumo/routes/normal.rou.xml`, `sumo/routes/surge.rou.xml`) yeniden üretmek için: `python sumo/build_routes.py`.
+Sinyal planlarını (`sumo/tls/programs.add.xml`: her kavşakta `fixed`, `main_priority`, `side_priority`) yeniden üretmek için: `python sumo/build_tls.py`.
 
 ```bash
 cp .env.example .env
