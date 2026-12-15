@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- build_routes.py ile üretildi, elle düzenlemeyin -->
+<routes>
+  <vTypeDistribution id="mix">
+    <vType id="car" probability="0.92" vClass="passenger" length="4.5" accel="2.6" decel="4.5" sigma="0.5" maxSpeed="16.7" />
+    <vType id="bus" probability="0.03" vClass="bus" length="12" accel="1.2" decel="4.0" sigma="0.5" maxSpeed="13.9" />
+    <vType id="truck" probability="0.05" vClass="truck" length="8" accel="1.3" decel="4.0" sigma="0.5" maxSpeed="13.9" />
+  </vTypeDistribution>
+  <route id="r0" edges="1020399687 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r1" edges="1020399687 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r2" edges="1020399687 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r3" edges="1020399687 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r4" edges="1020399687 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r5" edges="1020399688 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r6" edges="1020399688 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r7" edges="1020399688 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r8" edges="1020399688 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r9" edges="1020399688 1020399689-AddedOnRampEdge 1020399689 37815708 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r10" edges="1052059051#3 1063275959 200976644#0 200976644#4 200976644#5 200976644#6 1024798804 1024798802#0 1024798810 1024798815#0 227656436#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r11" edges="1052059051#3 1063275959 200976644#0 200976644#4 200976644#5 200976644#6 1024798804 1024798802#0 1024798810 1024798815#0 227656436#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r12" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r13" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 144045138#18" />
+  <route id="r14" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 -228688741#4 -228688741#2 215201097#0" />
+  <route id="r15" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r16" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r17" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r18" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r19" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r20" edges="1118940408 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 83239149#0 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r21" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r22" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 144045138#18" />
+  <route id="r23" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 -228688741#4 -228688741#2 215201097#0" />
+  <route id="r24" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r25" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r26" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r27" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r28" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r29" edges="1118940409 83240293 1156883668#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 83239149#0 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r30" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 200976662 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r31" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r32" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r33" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r34" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 200976662 83239157#3-AddedOnRampEdge 83239157#3 1050082401#4 228700864#1" />
+  <route id="r35" edges="114334539#0 114334539#1-AddedOnRampEdge 114334539#1 200976662 83239157#3-AddedOnRampEdge 83239157#3 1050082401#4 39478308 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r36" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798813#0 1024798800#1" />
+  <route id="r37" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r38" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 598505220#0 114333139#2 117943812#0" />
+  <route id="r39" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798812 227465514#0 227465514#0-AddedOffRampEdge 227465514#6 144045138#13 144045138#18" />
+  <route id="r40" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 598505220#0 114333139#2 694477600#0 206422828#1 206422844#2 206422844#3 206422844#4 206422844#5 1064884336#0 206422841#1" />
+  <route id="r41" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798812 227465514#0 227465514#0-AddedOffRampEdge 227465514#6 144045138#13 -228688741#4 -228688741#2 215201097#0" />
+  <route id="r42" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r43" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r44" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r45" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r46" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 228700864#1" />
+  <route id="r47" edges="114849834#22 114849834#22-AddedOffRampEdge 114849834#25 114849834#26-AddedOnRampEdge 114849834#26 39478308 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r48" edges="122580059 1024798805 1024798815#0 227656436#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r49" edges="122580059 1024798805 1024798815#0 227656436#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r50" edges="1436504662#0 144045138#0 144045138#1 200976551#27 200976551#28 200976551#32-AddedOnRampEdge 200976551#32 1024798808#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r51" edges="1436504662#0 144045138#0 144045138#1 200976551#27 200976551#28 200976551#32-AddedOnRampEdge 200976551#32 1024798808#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r52" edges="200976551#26 200976551#27 200976551#28 200976551#32-AddedOnRampEdge 200976551#32 1024798808#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r53" edges="200976551#26 200976551#27 200976551#28 200976551#32-AddedOnRampEdge 200976551#32 1024798808#0 83239173#0 83239173#2 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r54" edges="202086370#0 202086377#7 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r55" edges="202086370#0 202086377#7 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r56" edges="202086370#0 202086377#7 114334539#1-AddedOnRampEdge 114334539#1 1050082406 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r57" edges="202086370#0 215342705#1 1050082401#4 228700864#1" />
+  <route id="r58" edges="202086370#0 215342705#1 1050082401#4 39478308 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r59" edges="227656401#10 227656401#10-AddedOffRampEdge 227656433#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798813#0 1024798800#1" />
+  <route id="r60" edges="227656401#10 227656401#10-AddedOffRampEdge 227656433#0 227656433#2 227656430 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r61" edges="227656401#10 227656401#10-AddedOffRampEdge 227656433#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 598505220#0 114333139#2 117943812#0" />
+  <route id="r62" edges="227656401#10 227656401#10-AddedOffRampEdge 227656433#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 598505220#0 114333139#2 694477600#0 206422828#1 206422844#2 206422844#3 206422844#4 206422844#5 1064884336#0 206422841#1" />
+  <route id="r63" edges="227656401#10 227656401#10-AddedOffRampEdge 227656433#0 227656433#2 227656430 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r64" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 227656431#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798813#0 1024798800#1" />
+  <route id="r65" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r66" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 227656431#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 598505220#0 114333139#2 117943812#0" />
+  <route id="r67" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 144045138#18" />
+  <route id="r68" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 227656431#0 227656431#1 227656401#17-AddedOnRampEdge 227656401#17 227656428 1156883667#0-AddedOnRampEdge 1156883667#0 83239151#1 598505220#0 114333139#2 694477600#0 206422828#1 206422844#2 206422844#3 206422844#4 206422844#5 1064884336#0 206422841#1" />
+  <route id="r69" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 144045138#10 144045138#13 -228688741#4 -228688741#2 215201097#0" />
+  <route id="r70" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r71" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r72" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r73" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r74" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r75" edges="227656426#0 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 83239149#0 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r76" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798813#0 1024798800#1" />
+  <route id="r77" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 598505220#0 114333139#2 117943812#0" />
+  <route id="r78" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798812 227465514#0 227465514#0-AddedOffRampEdge 227465514#6 144045138#13 144045138#18" />
+  <route id="r79" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 598505220#0 114333139#2 694477600#0 206422828#1 206422844#2 206422844#3 206422844#4 206422844#5 1064884336#0 206422841#1" />
+  <route id="r80" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239151#0 83239151#1 83239151#2 1024798807#0 1024798811 1024798812 227465514#0 227465514#0-AddedOffRampEdge 227465514#6 144045138#13 -228688741#4 -228688741#2 215201097#0" />
+  <route id="r81" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r82" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 122580046 987679872#1 987679873 225566628#0" />
+  <route id="r83" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r84" edges="230051475 1050082401#1 1050082401#4 83239157#0 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239160#1 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r85" edges="230051475 1050082401#1 1050082401#4 228700864#1" />
+  <route id="r86" edges="230051475 1050082401#1 1050082401#4 39478308 83239149#1-AddedOnRampEdge 83239149#1" />
+  <route id="r87" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 83239157#2 83239157#3-AddedOnRampEdge 83239157#3 1050082403#3 1050082403#6 1041764613" />
+  <route id="r88" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656441 144045138#1 200976551#27 215342729#0" />
+  <route id="r89" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156847798#1 83239157#1 200976659 83239160#0 83239160#0-AddedOffRampEdge 83239174 225566630#0" />
+  <route id="r90" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331705#0 1020572264 227656432#0 227656432#1 227656439#1" />
+  <route id="r91" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 156847798#0 156847798#0-AddedOffRampEdge 156856395#0 228700864#1" />
+  <route id="r92" edges="841054136 185519907 83239160#2 83239177 83239161 83239161-AddedOffRampEdge 114331716#0 114331716#1-AddedOnRampEdge 114331716#1 83239150#0 83239150#1 83239150#2-AddedOnRampEdge 83239150#2 83239149#0 83239149#1-AddedOnRampEdge 83239149#1" />
+  <flow id="f0" type="mix" route="r0" begin="0" end="3600" period="exp(0.00317)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f1" type="mix" route="r1" begin="0" end="3600" period="exp(0.00317)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f2" type="mix" route="r2" begin="0" end="3600" period="exp(0.00635)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f3" type="mix" route="r3" begin="0" end="3600" period="exp(0.00635)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f4" type="mix" route="r4" begin="0" end="3600" period="exp(0.00317)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f5" type="mix" route="r5" begin="0" end="3600" period="exp(0.00952)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f6" type="mix" route="r6" begin="0" end="3600" period="exp(0.00952)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f7" type="mix" route="r7" begin="0" end="3600" period="exp(0.01905)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f8" type="mix" route="r8" begin="0" end="3600" period="exp(0.01905)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f9" type="mix" route="r9" begin="0" end="3600" period="exp(0.00952)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f10" type="mix" route="r10" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f11" type="mix" route="r11" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f12" type="mix" route="r12" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f13" type="mix" route="r13" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f14" type="mix" route="r14" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f15" type="mix" route="r15" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f16" type="mix" route="r16" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f17" type="mix" route="r17" begin="0" end="3600" period="exp(0.00978)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f18" type="mix" route="r18" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f19" type="mix" route="r19" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f20" type="mix" route="r20" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f21" type="mix" route="r21" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f22" type="mix" route="r22" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f23" type="mix" route="r23" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f24" type="mix" route="r24" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f25" type="mix" route="r25" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f26" type="mix" route="r26" begin="0" end="3600" period="exp(0.00978)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f27" type="mix" route="r27" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f28" type="mix" route="r28" begin="0" end="3600" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f29" type="mix" route="r29" begin="0" end="3600" period="exp(0.00652)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f30" type="mix" route="r30" begin="0" end="3600" period="exp(0.00543)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f31" type="mix" route="r31" begin="0" end="3600" period="exp(0.00543)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f32" type="mix" route="r32" begin="0" end="3600" period="exp(0.01086)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f33" type="mix" route="r33" begin="0" end="3600" period="exp(0.01086)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f34" type="mix" route="r34" begin="0" end="3600" period="exp(0.00543)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f35" type="mix" route="r35" begin="0" end="3600" period="exp(0.01086)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f36" type="mix" route="r36" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f37" type="mix" route="r37" begin="0" end="3600" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f38" type="mix" route="r38" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f39" type="mix" route="r39" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f40" type="mix" route="r40" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f41" type="mix" route="r41" begin="0" end="3600" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f42" type="mix" route="r42" begin="0" end="3600" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f43" type="mix" route="r43" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f44" type="mix" route="r44" begin="0" end="3600" period="exp(0.00349)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f45" type="mix" route="r45" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f46" type="mix" route="r46" begin="0" end="3600" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f47" type="mix" route="r47" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f48" type="mix" route="r48" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f49" type="mix" route="r49" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f50" type="mix" route="r50" begin="0" end="3600" period="exp(0.00833)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f51" type="mix" route="r51" begin="0" end="3600" period="exp(0.00833)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f52" type="mix" route="r52" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f53" type="mix" route="r53" begin="0" end="3600" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f54" type="mix" route="r54" begin="0" end="3600" period="exp(0.00139)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f55" type="mix" route="r55" begin="0" end="3600" period="exp(0.00278)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f56" type="mix" route="r56" begin="0" end="3600" period="exp(0.00278)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f57" type="mix" route="r57" begin="0" end="3600" period="exp(0.00139)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f58" type="mix" route="r58" begin="0" end="3600" period="exp(0.00278)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f59" type="mix" route="r59" begin="0" end="3600" period="exp(0.01222)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f60" type="mix" route="r60" begin="0" end="3600" period="exp(0.00611)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f61" type="mix" route="r61" begin="0" end="3600" period="exp(0.01222)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f62" type="mix" route="r62" begin="0" end="3600" period="exp(0.01222)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f63" type="mix" route="r63" begin="0" end="3600" period="exp(0.00611)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f64" type="mix" route="r64" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f65" type="mix" route="r65" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f66" type="mix" route="r66" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f67" type="mix" route="r67" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f68" type="mix" route="r68" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f69" type="mix" route="r69" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f70" type="mix" route="r70" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f71" type="mix" route="r71" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f72" type="mix" route="r72" begin="0" end="3600" period="exp(0.00698)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f73" type="mix" route="r73" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f74" type="mix" route="r74" begin="0" end="3600" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f75" type="mix" route="r75" begin="0" end="3600" period="exp(0.00466)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f76" type="mix" route="r76" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f77" type="mix" route="r77" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f78" type="mix" route="r78" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f79" type="mix" route="r79" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f80" type="mix" route="r80" begin="0" end="3600" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f81" type="mix" route="r81" begin="0" end="3600" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f82" type="mix" route="r82" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f83" type="mix" route="r83" begin="0" end="3600" period="exp(0.00367)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f84" type="mix" route="r84" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f85" type="mix" route="r85" begin="0" end="3600" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f86" type="mix" route="r86" begin="0" end="3600" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f87" type="mix" route="r87" begin="0" end="3600" period="exp(0.01000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f88" type="mix" route="r88" begin="0" end="3600" period="exp(0.01000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f89" type="mix" route="r89" begin="0" end="3600" period="exp(0.03000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f90" type="mix" route="r90" begin="0" end="3600" period="exp(0.02000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f91" type="mix" route="r91" begin="0" end="3600" period="exp(0.01000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f92" type="mix" route="r92" begin="0" end="3600" period="exp(0.02000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f0_surge" type="mix" route="r0" begin="1200" end="2400" period="exp(0.00317)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f4_surge" type="mix" route="r4" begin="1200" end="2400" period="exp(0.00317)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f5_surge" type="mix" route="r5" begin="1200" end="2400" period="exp(0.00952)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f9_surge" type="mix" route="r9" begin="1200" end="2400" period="exp(0.00952)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f10_surge" type="mix" route="r10" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f11_surge" type="mix" route="r11" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f12_surge" type="mix" route="r12" begin="1200" end="2400" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f19_surge" type="mix" route="r19" begin="1200" end="2400" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f21_surge" type="mix" route="r21" begin="1200" end="2400" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f28_surge" type="mix" route="r28" begin="1200" end="2400" period="exp(0.00326)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f30_surge" type="mix" route="r30" begin="1200" end="2400" period="exp(0.00543)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f34_surge" type="mix" route="r34" begin="1200" end="2400" period="exp(0.00543)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f35_surge" type="mix" route="r35" begin="1200" end="2400" period="exp(0.01086)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f36_surge" type="mix" route="r36" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f37_surge" type="mix" route="r37" begin="1200" end="2400" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f38_surge" type="mix" route="r38" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f39_surge" type="mix" route="r39" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f40_surge" type="mix" route="r40" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f41_surge" type="mix" route="r41" begin="1200" end="2400" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f42_surge" type="mix" route="r42" begin="1200" end="2400" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f43_surge" type="mix" route="r43" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f44_surge" type="mix" route="r44" begin="1200" end="2400" period="exp(0.00349)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f45_surge" type="mix" route="r45" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f46_surge" type="mix" route="r46" begin="1200" end="2400" period="exp(0.00116)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f47_surge" type="mix" route="r47" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f48_surge" type="mix" route="r48" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f49_surge" type="mix" route="r49" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f50_surge" type="mix" route="r50" begin="1200" end="2400" period="exp(0.00833)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f51_surge" type="mix" route="r51" begin="1200" end="2400" period="exp(0.00833)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f52_surge" type="mix" route="r52" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f53_surge" type="mix" route="r53" begin="1200" end="2400" period="exp(0.02444)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f57_surge" type="mix" route="r57" begin="1200" end="2400" period="exp(0.00139)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f58_surge" type="mix" route="r58" begin="1200" end="2400" period="exp(0.00278)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f60_surge" type="mix" route="r60" begin="1200" end="2400" period="exp(0.00611)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f63_surge" type="mix" route="r63" begin="1200" end="2400" period="exp(0.00611)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f65_surge" type="mix" route="r65" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f74_surge" type="mix" route="r74" begin="1200" end="2400" period="exp(0.00233)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f76_surge" type="mix" route="r76" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f77_surge" type="mix" route="r77" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f78_surge" type="mix" route="r78" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f79_surge" type="mix" route="r79" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f80_surge" type="mix" route="r80" begin="1200" end="2400" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f81_surge" type="mix" route="r81" begin="1200" end="2400" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f82_surge" type="mix" route="r82" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f83_surge" type="mix" route="r83" begin="1200" end="2400" period="exp(0.00367)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f84_surge" type="mix" route="r84" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f85_surge" type="mix" route="r85" begin="1200" end="2400" period="exp(0.00122)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f86_surge" type="mix" route="r86" begin="1200" end="2400" period="exp(0.00244)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f87_surge" type="mix" route="r87" begin="1200" end="2400" period="exp(0.01000)" departLane="best" departSpeed="max" departPos="base" />
+  <flow id="f91_surge" type="mix" route="r91" begin="1200" end="2400" period="exp(0.01000)" departLane="best" departSpeed="max" departPos="base" />
+</routes>
