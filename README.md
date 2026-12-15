@@ -63,6 +63,19 @@ Her koşu `experiments/output/<run_id>/` altına `tripinfo.xml`, `statistics.xml
 (uygulanan plan değişiklikleri) ve `summary.json` (karşılaştırma metrikleri) yazar.
 Özetteki bekleme ve zaman kaybı, simülasyon sonunda ağda kalan araçları da kapsar.
 
+## Karar servisi
+
+`services/decision/engine.py` her kavşak için ayrı bir durum makinesi işletir (ayarlar `config.yaml -> decision`):
+
+1. **Düzey:** pencere ortalama kuyruğu `medium` (8) ve `high` (15) eşiklerine göre low / medium / high.
+   Düzey düşerken eşiğin `hysteresis` (3) kadar altına inilmesi gerekir.
+2. **Hedef plan:** `high` en az `consecutive_windows` (3) ardışık pencere sürerse kuyruğu uzun olan yöne
+   öncelik veren plan (`main_priority` / `side_priority`); `low` aynı süre sürerse `fixed`; `medium` iken plan korunur.
+3. **Sınır:** aynı kavşakta iki plan değişikliği arasında en az `min_control_interval` (60) simülasyon saniyesi.
+
+`CONTROL_MODE=fixed` iken kararlar yalnızca günlüğe yazılır, komut gönderilmez.
+Birim testleri: `cd services/decision` ve `python -m unittest`.
+
 ## Yapılandırma
 
 Tüm parametreler `config/config.yaml` ve `.env` içindedir (topic adları, eşikler, pencere
