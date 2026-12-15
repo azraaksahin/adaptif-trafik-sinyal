@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Şerit kapatma (yol çalışması) senaryosu.
+  K2 (D100 kavşağı) çıkışındaki 2 şeritli 83239161 yolunda, 1200-2400. saniyeler arasında:
+    - sol şerit (83239161_1) trafiğe kapanır,
+    - açık kalan şeritte ve devamındaki kesimde hız 20 km/s'e (5.56 m/s) düşer.
+  Kapanış K2'den geriye doğru kuyruk oluşturur. Talep normal senaryoyla aynıdır (normal.rou.xml).
+  Not: Diğer çok şeritli yollarda şerit kapatmak bazı dönüş bağlantılarını tamamen kestiği için
+  bu yol seçildi.
+-->
+<additional>
+  <rerouter id="lane_closure" edges="83239161">
+    <interval begin="1200" end="2400">
+      <closingLaneReroute id="83239161_1" disallow="passenger bus truck"/>
+    </interval>
+  </rerouter>
+  <variableSpeedSign id="work_zone" lanes="83239161_0 83239161-AddedOffRampEdge_0 83239161-AddedOffRampEdge_1">
+    <step time="0" speed="-1"/>
+    <step time="1200" speed="5.56"/>
+    <step time="2400" speed="-1"/>
+  </variableSpeedSign>
+</additional>

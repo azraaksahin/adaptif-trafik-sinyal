@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Şerit kapatma: 1200-2400 s arasında K2 çıkışında yol çalışması (ayrıntı lane_closure.add.xml).
+     Çalıştırma (proje kökünden): sumo -c sumo/scenarios/lane_closure.sumocfg ve seed parametresi
+     sumo_runner seed, süre ve çıktı dosyalarını komut satırından verir. -->
+<configuration>
+  <input>
+    <net-file value="../net/map.net.xml"/>
+    <route-files value="../routes/normal.rou.xml"/>
+    <additional-files value="../tls/programs.add.xml,lane_closure.add.xml"/>
+  </input>
+  <time>
+    <begin value="0"/>
+    <end value="3600"/>
+    <step-length value="1"/>
+  </time>
+  <processing>
+    <time-to-teleport value="300"/>
+  </processing>
+  <report>
+    <no-step-log value="true"/>
+  </report>
+</configuration>

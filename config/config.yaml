@@ -12,6 +12,7 @@ kafka:
 network:
   net_file: /sumo/net/map.net.xml          # sumo/build_net.py ile üretilir (İzmit merkez)
   tls_programs_file: /sumo/tls/programs.add.xml
+  scenarios_dir: /sumo/scenarios           # <senaryo>.sumocfg: ağ + rota + ek dosyalar (experiment.scenario seçer)
   step_length: 1.0                          # saniye
   sim_duration: 3600                        # saniye
   realtime_factor: 0                        # 0 = olabildiğince hızlı, 1 = gerçek zamanlı
