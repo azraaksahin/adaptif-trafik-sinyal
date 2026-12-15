@@ -114,9 +114,15 @@ services:
       CONTROL_MODE: ${CONTROL_MODE}
       SCENARIO: ${SCENARIO}
       SEED: ${SEED}
+      # Koşu özeti run_summary tablosuna yazılır
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
     depends_on:
       kafka-init:
         condition: service_completed_successfully
+      clickhouse:
+        condition: service_healthy
       spark:
         condition: service_started
       decision:

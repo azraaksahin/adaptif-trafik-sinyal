@@ -49,6 +49,20 @@ docker compose up --build
 
 Grafana: http://localhost:3000
 
+### SUMO runner'ı Docker'sız denemek
+
+SUMO kuruluysa (`SUMO_HOME` ayarlı) simülasyon tarafı Kafka olmadan da çalışır. PowerShell'de, proje kökünden:
+
+```powershell
+$env:CONFIG_PATH="config/config.yaml"; $env:SUMO_DIR="sumo"; $env:OUTPUT_DIR="experiments/output"
+$env:KAFKA_ENABLED="0"; $env:SCENARIO="surge"; $env:CONTROL_MODE="fixed"; $env:SEED="11"
+python services/sumo_runner/main.py
+```
+
+Her koşu `experiments/output/<run_id>/` altına `tripinfo.xml`, `statistics.xml`, `applied.jsonl`
+(uygulanan plan değişiklikleri) ve `summary.json` (karşılaştırma metrikleri) yazar.
+Özetteki bekleme ve zaman kaybı, simülasyon sonunda ağda kalan araçları da kapsar.
+
 ## Yapılandırma
 
 Tüm parametreler `config/config.yaml` ve `.env` içindedir (topic adları, eşikler, pencere
