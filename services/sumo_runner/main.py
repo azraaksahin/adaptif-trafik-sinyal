@@ -30,6 +30,8 @@ signal-applied (ClickHouse signal_applied tablosu):
 
 Ortam değişkenleri:
   CONTROL_MODE, SCENARIO, SEED   config.yaml -> experiment değerlerini ezer
+  RUN_ID         koşu kimliği (verilmezse senaryo_mod_sSEED_zaman)
+  REALTIME_FACTOR  config.yaml -> network.realtime_factor değerini ezer
   CONFIG_PATH    (varsayılan /config/config.yaml)
   SUMO_DIR       config'deki /sumo/... yollarının gerçek yeri (varsayılan /sumo)
   OUTPUT_DIR     koşu çıktıları (varsayılan /output)
@@ -85,7 +87,8 @@ def load_settings():
     scenario = os.environ.get("SCENARIO", exp["scenario"])
     seed = int(os.environ.get("SEED", exp["seeds"][0]))
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    return cfg, mode, scenario, seed, f"{scenario}_{mode}_s{seed}_{stamp}"
+    run_id = os.environ.get("RUN_ID") or f"{scenario}_{mode}_s{seed}_{stamp}"
+    return cfg, mode, scenario, seed, run_id
 
 
 class Runner:
@@ -95,7 +98,7 @@ class Runner:
         net_cfg = cfg["network"]
         self.step_length = float(net_cfg["step_length"])
         self.duration = float(net_cfg["sim_duration"])
-        self.realtime_factor = float(net_cfg.get("realtime_factor", 0))
+        self.realtime_factor = float(os.environ.get("REALTIME_FACTOR", net_cfg.get("realtime_factor", 0)))
         self.plans = set(cfg["plans"]["options"])
         self.default_plan = cfg["plans"]["default"]
         net = sumolib.net.readNet(resolve(net_cfg["net_file"]))

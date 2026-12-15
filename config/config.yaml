@@ -50,3 +50,6 @@ experiment:
   control_mode: adaptive        # fixed | adaptive
   scenario: normal              # normal | surge | lane_closure
   seeds: [11, 22, 33]
+  # experiments/run_experiments.py bu listelerin tüm kombinasyonlarını koşturur
+  scenarios: [normal, surge, lane_closure]
+  modes: [fixed, adaptive]

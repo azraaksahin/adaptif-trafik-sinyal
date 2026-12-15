@@ -93,7 +93,22 @@ Senaryolar `sumo/scenarios/` altındadır; her biri tek başına `sumo -c sumo/s
 | `lane_closure` | 1200-2400 s arasında K2 çıkışında bir şerit kapanır, açık şeritte hız 20 km/s'e düşer |
 
 Her senaryo (normal, surge, lane_closure) hem `CONTROL_MODE=fixed` hem `CONTROL_MODE=adaptive`
-ile, en az üç farklı seed ile çalıştırılır. _(Koşturma betiği eklenecek.)_
+ile, en az üç farklı seed ile çalıştırılır (`config.yaml -> experiment`). Tüm kombinasyonları koşturmak için:
+
+```bash
+python experiments/run_experiments.py                   # Docker'da gerçek hat: Kafka -> Spark -> karar servisi
+python experiments/run_experiments.py --backend local   # Docker'sız ön doğrulama
+```
+
+- `docker`: altyapı bir kez başlatılır, her koşu `docker compose run sumo-runner` ile sırayla çalışır.
+  Simülasyon `--realtime-factor` hızında akar (varsayılan 10). 0 verilirse simülasyon Spark'tan çok hızlı
+  ilerler ve adaptif kararlar geç kalır.
+- `local`: SUMO ve karar motoru tek süreçte; Spark yerine `experiments/local_pipeline.py` içindeki basit
+  pencere hesabı kullanılır, komutlar `--lag` (varsayılan 10) simülasyon saniyesi gecikmeyle uygulanır.
+  Yalnızca geliştirme ve ön doğrulama içindir, rapordaki sonuçlar `docker` ile alınır.
+
+Sonuçlar `experiments/results/<zaman>_<backend>/` altına yazılır: `results.csv` (tüm koşular) ve
+`summary.md` (senaryo x mod ortalama ± standart sapma, adaptif kontrolün sabit plana göre farkı).
 
 ## Klasör yapısı
 
