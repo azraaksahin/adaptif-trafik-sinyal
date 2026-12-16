@@ -116,6 +116,7 @@ services:
       SEED: ${SEED}
       # Koşu özeti run_summary tablosuna yazılır
       CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
       CLICKHOUSE_USER: ${CLICKHOUSE_USER}
       CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
     depends_on:
