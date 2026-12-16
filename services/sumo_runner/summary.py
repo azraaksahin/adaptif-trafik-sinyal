@@ -6,6 +6,7 @@ ağda kalan araçlar da dahil edilerek hesaplanır; ağa hiç giremeyen araçlar
 gecikmesi de zaman kaybına eklenir.
 """
 import json
+import os
 import logging
 import urllib.parse
 import urllib.request
@@ -53,7 +54,7 @@ def build_summary(tripinfo_file, statistics_file, base):
 def save_to_clickhouse(url, user, password, summary):
     """run_summary tablosuna yazar; tabloda olmayan alanlar atlanır."""
     query = "INSERT INTO run_summary FORMAT JSONEachRow"
-    params = urllib.parse.urlencode({"query": query, "input_format_skip_unknown_fields": 1})
+    params = urllib.parse.urlencode({"query": query, "database": os.environ.get("CLICKHOUSE_DB", "traffic"), "input_format_skip_unknown_fields": 1})
     req = urllib.request.Request(f"{url}/?{params}", data=json.dumps(summary).encode(),
                                  method="POST")
     req.add_header("X-ClickHouse-User", user)

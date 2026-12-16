@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS traffic;
+USE traffic;
+
 -- ClickHouse, Kafka topic'lerini doğrudan Kafka tablo motoruyla okur.
 -- Her topic için: Kafka kuyruğu tablosu -> Materialized View -> MergeTree hedef tablo.
 
