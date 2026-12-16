@@ -12,9 +12,8 @@ label_map = {
     "surge": "Ani Talep (Surge)",
     "lane_closure": "Serit Kapanmasi",
 }
-present = {r["scenario"] for r in rows}
-scenarios = [s for s in ["normal", "surge", "lane_closure"] if s in present]
-labels = [label_map.get(s, s) for s in scenarios]
+scenarios = ["normal", "surge", "lane_closure"]
+labels = [label_map[s] for s in scenarios]
 
 metrics = [
     ("avg_wait", "Ortalama Bekleme Suresi (s)", "wait_comparison.png"),
