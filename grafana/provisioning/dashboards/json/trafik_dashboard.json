@@ -1,0 +1,314 @@
+{
+  "uid": "adaptif-trafik-main",
+  "title": "Adaptif Trafik Sinyal Kontrol Sistemi",
+  "timezone": "utc",
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "name": "run_id",
+        "label": "Kosu (run_id)",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-clickhouse-datasource",
+          "uid": "clickhouse"
+        },
+        "query": "SELECT DISTINCT run_id FROM junction_metrics ORDER BY run_id DESC",
+        "refresh": 2,
+        "sort": 2
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Son Aktif Sinyal Planlari (3 Kavsak)",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/"
+        },
+        "textMode": "value_and_name",
+        "colorMode": "background"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, argMax(current_plan, window_end) AS plan FROM junction_metrics WHERE run_id = '$run_id' GROUP BY kavsak ORDER BY kavsak",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Ort. Uctan Uca Gecikme (ms)",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT round(avg(e2e_latency_ms), 1) AS ort_gecikme FROM signal_applied WHERE run_id = '$run_id'",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Maks. Uctan Uca Gecikme (ms)",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT max(e2e_latency_ms) AS maks_gecikme FROM signal_applied WHERE run_id = '$run_id'",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Plan Degisikligi Sayisi",
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT count() AS degisiklik FROM signal_applied WHERE run_id = '$run_id'",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "3 Kavsagin Anlik / Son Durum Ozeti",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\nmultiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS Kavsak,\nargMax(current_plan, window_end) AS Secili_Plan,\nround(argMax(avg_queue, window_end), 2) AS Kuyruk_Arac,\nround(argMax(avg_wait, window_end), 2) AS Ort_Bekleme_sn,\nround(argMax(avg_speed, window_end), 2) AS Ort_Hiz_ms,\nround(argMax(avg_occupancy, window_end), 2) AS Doluluk_Yuzde,\nargMax(vehicle_count, window_end) AS Arac_Sayisi\nFROM junction_metrics WHERE run_id = '$run_id' GROUP BY Kavsak ORDER BY Kavsak",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Kuyruk Uzunlugu (avg_queue)",
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_queue FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Ortalama Bekleme Suresi (avg_wait, sn)",
+      "gridPos": {
+        "x": 12,
+        "y": 9,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_wait FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Ortalama Hiz (avg_speed, m/s)",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_speed FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Uctan Uca Karar Gecikmesi (e2e_latency_ms)",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(sim_time * 1000)) AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, e2e_latency_ms FROM signal_applied WHERE run_id = '$run_id' ORDER BY time",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Kontrol Degisiklikleri Zaman Cizelgesi (signal_applied)",
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\nsim_time AS Sim_Saniye,\nmultiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS Kavsak,\nold_plan AS Eski_Plan,\nnew_plan AS Yeni_Plan,\nlevel AS Seviye,\ne2e_latency_ms AS Gecikme_ms\nFROM signal_applied WHERE run_id = '$run_id' ORDER BY sim_time ASC",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Deney Kosu Ozetleri (run_summary)",
+      "gridPos": {
+        "x": 12,
+        "y": 23,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-clickhouse-datasource",
+            "uid": "clickhouse"
+          },
+          "editorType": "sql",
+          "format": 1,
+          "queryType": "table",
+          "rawSql": "SELECT\nscenario AS Senaryo, control_mode AS Mod, seed AS Seed,\nround(avg_wait, 2) AS Ort_Bekleme, round(avg_travel_time, 2) AS Ort_Seyahat,\nround(avg_speed, 2) AS Ort_Hiz, round(avg_stops, 2) AS Ort_Durus,\nthroughput AS Tamamlanan, round(msgs_per_sec, 1) AS Mesaj_Sn\nFROM run_summary ORDER BY scenario, control_mode, seed",
+          "refId": "A"
+        }
+      ]
+    }
+  ]
+}
