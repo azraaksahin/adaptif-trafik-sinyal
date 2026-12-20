@@ -73,6 +73,12 @@ Her koşu `experiments/output/<run_id>/` altına `tripinfo.xml`, `statistics.xml
    öncelik veren plan (`main_priority` / `side_priority`); `low` aynı süre sürerse `fixed`; `medium` iken plan korunur.
 3. **Sınır:** aynı kavşakta iki plan değişikliği arasında en az `min_control_interval` (60) simülasyon saniyesi.
 
+**Pencere tamponu:** Spark `update` modunda bir pencereyi verisi tamamlanmadan, her mikro-yığında
+güncelleyerek tekrar tekrar ve sırasız gönderir. Karar servisi her pencerenin en son halini saklar ve
+pencereyi ancak tamamlandığı kesinleşince, zaman sırasıyla işler: aynı koşu ve kavşaktan, bitişi
+`pencere bitişi + spark.window_seconds + finalize_margin_seconds` (30 + 30 s) anına ulaşan bir pencere
+geldiğinde. Bekleme koşu başına ayrıdır; ardışık koşular birbirini etkilemez.
+
 `CONTROL_MODE=fixed` iken kararlar yalnızca günlüğe yazılır, komut gönderilmez.
 Birim testleri: `cd services/decision` ve `python -m unittest`.
 
@@ -104,7 +110,9 @@ python experiments/run_experiments.py --backend local   # Docker'sız ön doğru
   Simülasyon `--realtime-factor` hızında akar (varsayılan 10). 0 verilirse simülasyon Spark'tan çok hızlı
   ilerler ve adaptif kararlar geç kalır.
 - `local`: SUMO ve karar motoru tek süreçte; Spark yerine `experiments/local_pipeline.py` içindeki basit
-  pencere hesabı kullanılır, komutlar `--lag` (varsayılan 10) simülasyon saniyesi gecikmeyle uygulanır.
+  pencere hesabı kullanılır. `--batch` (varsayılan 30) Spark'ın `update` modunu taklit eder: her mikro-yığında
+  verisi değişen pencereler yarım haliyle ve karışık sırada gönderilir (`--batch 0`: her pencere bir kez, tam).
+  Komutlar `--lag` (varsayılan 10) simülasyon saniyesi gecikmeyle uygulanır.
   Yalnızca geliştirme ve ön doğrulama içindir, rapordaki sonuçlar `docker` ile alınır.
 
 Sonuçlar `experiments/results/<zaman>_<backend>/` altına yazılır: `results.csv` (tüm koşular) ve

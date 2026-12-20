@@ -38,7 +38,8 @@ def main():
     mode = os.environ.get("CONTROL_MODE", cfg["experiment"]["control_mode"])
     topics = cfg["kafka"]["topics"]
     bootstrap = os.environ.get("KAFKA_BOOTSTRAP", cfg["kafka"]["bootstrap_servers"])
-    engine = DecisionEngine(cfg["decision"], cfg["plans"])
+    # Spark 'update' modunda pencereleri yarım ve tekrarlı gönderir: motor tamamlanmasını bekler
+    engine = DecisionEngine(cfg["decision"], cfg["plans"], window_seconds=cfg["spark"]["window_seconds"])
     names = {j["id"]: j["name"] for j in cfg["junctions"]}
 
     consumer = Consumer({
@@ -73,19 +74,17 @@ def main():
                 log.warning("Bozuk mesaj atlandı: %r", msg.value()[:200])
                 continue
 
-            command = engine.process(metric, int(time.time() * 1000))
-            if command is None:
-                continue
-            name = names.get(command["junction_id"], command["junction_id"])
-            if mode != "adaptive":
-                log.info("[fixed, gönderilmedi] t=%.0f %s: %s -> %s (kuyruk %.1f, %s)", command["sim_time"],
-                         name, command["old_plan"], command["new_plan"], command["avg_queue"], command["level"])
-                continue
-            producer.produce(topics["commands"], key=command["junction_id"],
-                             value=json.dumps(command, ensure_ascii=False))
-            producer.poll(0)
-            log.info("t=%.0f %s: %s -> %s (kuyruk %.1f, %s)", command["sim_time"], name,
-                     command["old_plan"], command["new_plan"], command["avg_queue"], command["level"])
+            for command in engine.process(metric, int(time.time() * 1000)):
+                name = names.get(command["junction_id"], command["junction_id"])
+                if mode != "adaptive":
+                    log.info("[fixed, gönderilmedi] t=%.0f %s: %s -> %s (kuyruk %.1f, %s)", command["sim_time"],
+                             name, command["old_plan"], command["new_plan"], command["avg_queue"], command["level"])
+                    continue
+                producer.produce(topics["commands"], key=command["junction_id"],
+                                 value=json.dumps(command, ensure_ascii=False))
+                producer.poll(0)
+                log.info("t=%.0f %s: %s -> %s (kuyruk %.1f, %s)", command["sim_time"], name,
+                         command["old_plan"], command["new_plan"], command["avg_queue"], command["level"])
     finally:
         producer.flush(5)
         consumer.close()

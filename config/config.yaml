@@ -45,6 +45,9 @@ decision:
   hysteresis: 3                 # düzey düşerken eşiğin bu kadar altına inmeli
   consecutive_windows: 3        # yüksek yoğunluk kaç ardışık pencere sürmeli
   min_control_interval: 60      # iki plan değişimi arası en az simülasyon saniyesi
+  # Spark 'update' modunda pencereler yarım ve tekrarlı gelir: bir pencere, bitişinden
+  # spark.window_seconds + bu kadar saniye sonrasına ait pencere görülünce tamamlanmış sayılır
+  finalize_margin_seconds: 30
 
 experiment:
   control_mode: adaptive        # fixed | adaptive

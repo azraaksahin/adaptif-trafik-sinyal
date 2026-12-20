@@ -11,8 +11,16 @@ Her pencere için (config.yaml -> decision):
      - 'medium' iken mevcut plan korunur (iki plan arasındaki tampon bölge)
   3. Hedef plan mevcut plandan farklıysa ve aynı kavşakta son değişiklikten bu yana en az
      'min_control_interval' simülasyon saniyesi geçtiyse komut üretilir.
+
+Pencere tamponu (Spark'ın 'update' çıktı modu için):
+  Spark bir pencereyi verisi tamamlanmadan, her mikro-yığında güncelleyerek tekrar tekrar ve
+  sırasız gönderebilir. Bu yüzden her pencerenin en son gelen hali saklanır ve pencere ancak
+  tamamlandığı kesinleşince işlenir: aynı koşu ve kavşaktan, bitişi
+  'pencere bitişi + window_seconds + finalize_margin_seconds' anına ulaşan bir pencere
+  görüldüğünde. Tamamlanan pencereler zaman sırasıyla işlenir; sonradan gelen güncellemeleri
+  yok sayılır. Bekleme koşu başına ayrı tutulduğu için ardışık koşular birbirini etkilemez.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 
@@ -50,11 +58,17 @@ class JunctionState:
     low_streak: int = 0
     plan: Optional[str] = None
     last_change: float = float("-inf")
-    last_window: float = float("-inf")
+    last_window: float = float("-inf")   # en son işlenen (tamamlanmış) pencerenin bitişi
+    pending: dict = field(default_factory=dict)  # pencere bitişi -> en son gelen ölçüm
 
 
 class DecisionEngine:
-    def __init__(self, decision_cfg, plans_cfg):
+    def __init__(self, decision_cfg, plans_cfg, window_seconds=0):
+        """window_seconds: Spark pencere uzunluğu (config.yaml -> spark.window_seconds).
+        0 verilirse pencereler beklemeden, geldiği anda işlenir (her pencere bir kez ve
+        tamamlanmış geliyorsa, ör. Spark 'append' modu)."""
+        self.finalize_after = (float(window_seconds) + float(decision_cfg.get("finalize_margin_seconds", 0))
+                               if window_seconds else 0.0)
         self.medium = float(decision_cfg["queue_thresholds"]["medium"])
         self.high = float(decision_cfg["queue_thresholds"]["high"])
         self.hysteresis = float(decision_cfg["hysteresis"])
@@ -81,24 +95,37 @@ class DecisionEngine:
         return "side_priority" if side > main else "main_priority"
 
     def process(self, metric, now_ms):
-        """Bir pencere ölçümünü işler; komut gerekiyorsa sözlük, gerekmiyorsa None döndürür."""
+        """Bir pencere ölçümünü alır; tamamlanan pencerelerden çıkan komutların listesini döndürür."""
         sim_time = window_sim_time(metric)
         if sim_time is None or "avg_queue" not in metric:
-            return None
+            return []
         key = (metric.get("run_id", ""), metric.get("junction_id", ""))
         st = self.states.setdefault(key, JunctionState())
-
-        # Spark aynı pencereyi tekrar ya da geç gönderebilir: yalnızca yeni pencereler işlenir
         if sim_time <= st.last_window:
-            return None
+            return []  # zaten işlenmiş pencerenin geç gelen güncellemesi
+        st.pending[sim_time] = metric  # aynı pencerenin önceki halinin yerine geçer
+
+        newest = max(st.pending)
+        ready = sorted(t for t in st.pending if t + self.finalize_after <= newest)
+        commands = []
+        for t in ready:
+            command = self._decide(key, st, st.pending.pop(t), t, now_ms)
+            if command:
+                commands.append(command)
+        return commands
+
+    def _decide(self, key, st, metric, sim_time, now_ms):
+        """Tamamlanmış tek bir pencere için durum makinesini işletir."""
         st.last_window = sim_time
 
         st.level = self.level_for(float(metric["avg_queue"]), st.level)
         st.high_streak = st.high_streak + 1 if st.level == "high" else 0
         st.low_streak = st.low_streak + 1 if st.level == "low" else 0
 
-        # Gerçekte uygulanan plan SUMO'dan gelir; yoksa en son istenen plan varsayılır
-        current = metric.get("current_plan") or st.plan or self.default_plan
+        # Komutları yalnızca bu servis verir: önceden komut verildiyse o plan esas alınır
+        # (pencere tamponu yüzünden pencerelerdeki current_plan komutun gerisinde kalabilir).
+        # Henüz komut yoksa SUMO'nun bildirdiği plan kullanılır.
+        current = st.plan or metric.get("current_plan") or self.default_plan
         if st.high_streak >= self.needed:
             target = self.priority_plan(metric)
         elif st.low_streak >= self.needed:
