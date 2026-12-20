@@ -13,7 +13,8 @@ Backend'ler:
           Simülasyon --realtime-factor hızında akar (varsayılan 10 = gerçek zamanın 10 katı);
           0 verilirse simülasyon Spark'tan çok hızlı ilerler ve adaptif kontrol geç kalır.
   local   SUMO + karar motoru tek süreçte, Spark yerine basit pencere hesabıyla (--lag simülasyon
-          saniyesi komut gecikmesi). Koşular --jobs kadar paralel çalışır. Rapor için değil,
+          saniyesi komut gecikmesi; --batch ile Spark'ın 'update' modundaki yarım/tekrarlı
+          pencereleri taklit eder). Koşular --jobs kadar paralel çalışır. Rapor için değil,
           geliştirme ve ön doğrulama içindir.
 
 Çıktılar:
@@ -65,6 +66,8 @@ def parse_args(cfg):
     p.add_argument("--seeds", nargs="+", type=int, default=exp["seeds"])
     p.add_argument("--realtime-factor", type=float, default=10, help="docker: simülasyon hızı (x gerçek zaman)")
     p.add_argument("--lag", type=float, default=10, help="local: komut gecikmesi (simülasyon saniyesi)")
+    p.add_argument("--batch", type=float, default=30,
+                   help="local: Spark mikro-yığın süresi (simülasyon saniyesi); 0 = ideal, her pencere bir kez")
     p.add_argument("--jobs", type=int, default=3, help="local: paralel koşu sayısı")
     p.add_argument("--single", nargs=4, metavar=("SCENARIO", "MODE", "SEED", "RUN_ID"), help=argparse.SUPPRESS)
     return p.parse_args()
@@ -105,7 +108,7 @@ def run_local(runs, args):
     while queue or active:
         while queue and len(active) < args.jobs:
             scenario, mode, seed, run_id = queue.pop(0)
-            cmd = [sys.executable, __file__, "--backend", "local", "--lag", str(args.lag),
+            cmd = [sys.executable, __file__, "--backend", "local", "--lag", str(args.lag), "--batch", str(args.batch),
                    "--single", scenario, mode, str(seed), run_id]
             log = open(OUTPUT_DIR / f"{run_id}.log", "w", encoding="utf-8")
             active.append((run_id, subprocess.Popen(cmd, env=env, stdout=log, stderr=subprocess.STDOUT), log))
@@ -129,7 +132,7 @@ def run_single(cfg, args):
     import local_pipeline
 
     scenario, mode, seed, run_id = args.single
-    local_pipeline.run(cfg, scenario, mode, int(seed), run_id, OUTPUT_DIR, args.lag)
+    local_pipeline.run(cfg, scenario, mode, int(seed), run_id, OUTPUT_DIR, args.lag, args.batch)
 
 
 # ---------- özet ----------
@@ -165,7 +168,7 @@ def write_results(rows, args, out_dir):
         w.writerows(rows)
 
     lines = [f"# Deney sonuçları ({datetime.now():%Y-%m-%d %H:%M})", "",
-             f"Backend: **{args.backend}**" + (f" (komut gecikmesi {args.lag:g} sim. s, Spark yerine yerel pencere hesabı)"
+             f"Backend: **{args.backend}**" + (f" (Spark yerine yerel pencere hesabı: mikro-yığın {args.batch:g} sim. s, komut gecikmesi {args.lag:g} sim. s)"
                                                if args.backend == "local" else f" (realtime factor {args.realtime_factor:g})"),
              f"Seed'ler: {', '.join(map(str, args.seeds))}. Değerler: ortalama ± standart sapma. "
              "Bekleme, zaman kaybı ve duruş, simülasyon sonunda yolda kalan araçları da kapsar.", ""]
