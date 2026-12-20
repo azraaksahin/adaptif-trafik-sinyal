@@ -4,5 +4,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 ENV SUMO_HOME=/usr/local/lib/python3.11/site-packages/sumo
+RUN LIBDIR=/usr/local/lib/python3.11/site-packages/sumo_data/.libs && MISSING=$(ldd "$SUMO_HOME/bin/sumo" | grep "not found" | grep -o "libFOX[^ ]*" | head -n 1) && ACTUAL=$(find "$LIBDIR" -maxdepth 1 -name "libFOX-*.so*" | head -n 1) && if [ -n "$MISSING" ] && [ -n "$ACTUAL" ]; then ln -sf "$ACTUAL" "$LIBDIR/$MISSING"; fi && "$SUMO_HOME/bin/sumo" --version
 COPY . .
 CMD ["python", "-u", "main.py"]
