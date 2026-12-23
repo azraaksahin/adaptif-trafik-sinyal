@@ -55,7 +55,7 @@ Demo tamamlandığında kaydedilen satırı doğrudan görmek için:
 
 ```bash
 docker exec clickhouse clickhouse-client --user traffic --password traffic --database traffic -q "
-SELECT run_id, scenario, control_mode, round(avg_wait, 2) AS ort_bekleme_s, round(avg_time_loss, 2) AS zaman_kaybi_s, round(msgs_per_sec, 1) AS msg_sn, ignored_commands
+SELECT run_id, scenario, control_mode, round(avg_wait, 2) AS ort_bekleme_s, round(avg_travel_time, 2) AS ort_seyahat_s, round(avg_stops, 2) AS durus, throughput, round(msgs_per_sec, 1) AS msg_sn
 FROM run_summary
 WHERE run_id = 'canli_demo_surge_s33'
 FORMAT PrettyCompact"

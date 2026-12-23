@@ -19,7 +19,7 @@ Grafana, ClickHouse servisine `traffic` veritabanı üzerinden (`9000` native po
 |---|---|---|
 | `junction_metrics` | Kafka (`junction-metrics` -> MV) | Spark pencerelerinden gelen kavşak bazlı ortalama kuyruk, bekleme, hız ve doluluk ölçümleri |
 | `signal_applied` | Kafka (`signal-applied` -> MV) | SUMO üzerinde uygulanan plan geçişleri (`old_plan`, `new_plan`) ve uçtan uca gecikme (`e2e_latency_ms`) |
-| `run_summary` | `sumo-runner` (`summary.py`, HTTP `8123`) | Tamamlanan her koşunun özet trafik metrikleri, mesaj hızı (`msgs_per_sec`) ve ışınlanma sayısı |
+| `run_summary` | `sumo-runner` (`summary.py`, HTTP `8123`) | Tamamlanan her koşunun özet trafik metrikleri (`avg_wait`, `avg_travel_time`, `avg_speed`, `avg_stops`, `throughput`) ve mesaj hızı (`msgs_per_sec`) |
 
 ## 3. Pano Görünümleri ve İzlenen Metrikler
 
