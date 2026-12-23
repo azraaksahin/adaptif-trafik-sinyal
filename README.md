@@ -47,7 +47,13 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Grafana: http://localhost:3000
+Grafana: http://localhost:3000 (`admin` / `admin` -> `Dashboards -> Trafik -> Adaptif Trafik Sinyal Kontrol Sistemi`)
+
+ClickHouse deney verilerini kaybetmeden servisleri durdurmak için `-v` bayrağı olmadan:
+
+```bash
+docker compose stop
+```
 
 ### SUMO runner'ı Docker'sız denemek
 
@@ -118,17 +124,34 @@ python experiments/run_experiments.py --backend local   # Docker'sız ön doğru
 Sonuçlar `experiments/results/<zaman>_<backend>/` altına yazılır: `results.csv` (tüm koşular) ve
 `summary.md` (senaryo x mod ortalama ± standart sapma, adaptif kontrolün sabit plana göre farkı).
 
+Karşılaştırma grafiklerini (`plots/`) üretmek ve ClickHouse analiz sorgularını çalıştırmak için:
+
+```bash
+python experiments/plot_results.py
+docker exec -i clickhouse clickhouse-client --user traffic --password traffic --database traffic --multiquery < clickhouse/queries.sql
+```
+
+Doğrulanan iki 18 koşuluk Docker deney kümesi `experiments/results/20261216-173922_docker/` (pencere tamponu öncesi) ve `experiments/results/20261221-012422_docker/` (`finalize_margin_seconds: 30` tamponlu) dizinlerindedir.
+
 ## Klasör yapısı
 
 ```
 config/          ortak yapılandırma
 sumo/            ağ, rotalar, senaryolar, sinyal planları
 services/        sumo_runner, spark_job, decision
-clickhouse/      şema
+clickhouse/      şema ve analiz sorguları (queries.sql)
 grafana/         datasource ve dashboard provisioning
-experiments/     deney betikleri ve çıktılar
-docs/            rapor ve diyagramlar
+experiments/     deney betikleri, grafik üretimi (plot_results.py) ve çıktılar
+docs/            rapor, diyagramlar ve teknik dokümanlar
 ```
+
+## Dokümantasyon
+
+- `docs/architecture.md` — sistem mimarisi, veri akışı ve pencere tamponu tasarımı
+- `docs/performance_analysis.md` — tamponsuz ve tamponlu 18 koşuluk Docker sonuçları ile gecikme analizi
+- `docs/monitoring.md` — Grafana panosu ve ClickHouse izleme/doğrulama rehberi
+- `docs/demo_guide.md` — canlı demo akışı, sunum planı ve teslim öncesi kontrol listesi
+- `docs/rapor.docx` — proje raporu (`docs/figures/` diyagramları ile)
 
 ## Kullanılan üçüncü taraf araçlar
 
