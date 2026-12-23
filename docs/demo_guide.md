@@ -31,7 +31,7 @@ Kontrol edilecekler:
 
 - `kafka`, `clickhouse`, `grafana`, `spark` ve `decision` konteynerlerinin `Up` / `healthy` görünmesi (`kafka-init` çıkış yapmış halde kalır).
 - Grafana arayüzü: `http://localhost:3000` (`admin` / `admin`) -> `Dashboards -> Trafik -> Adaptif Trafik Sinyal Kontrol Sistemi`.
-- Sağ üst yenileme hızı `5s`, zaman aralığı `Last 15 minutes` olarak hazırlanmalıdır.
+- Pano simülasyon zamanını (`1970-01-01 00:00 - 01:00:30 UTC`) ve `5s` yenilemeyi varsayılan olarak açar; tarayıcıda eski tarih parametresi kalırsa doğrudan `http://localhost:3000/d/adaptif-trafik-main/adaptif-trafik-sinyal-kontrol-sistemi?orgId=1&from=0&to=3630000&refresh=5s&var-run_id=canli_demo_surge_s33_v2` adresi açılabilir.
 
 ## 3. Canlı Demo Koşusu (~2 dakika)
 

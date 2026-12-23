@@ -33,13 +33,17 @@
       },
       "options": {
         "reduceOptions": {
+          "values": false,
           "calcs": [
             "lastNotNull"
           ],
           "fields": "/.*/"
         },
+        "orientation": "auto",
         "textMode": "value_and_name",
-        "colorMode": "background"
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center"
       },
       "targets": [
         {
@@ -50,10 +54,46 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, argMax(current_plan, window_end) AS plan FROM junction_metrics WHERE run_id = '$run_id' GROUP BY kavsak ORDER BY kavsak",
+          "rawSql": "SELECT argMaxIf(current_plan, (window_end, spark_ts_ms), junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708') AS K1_SalimDervisoglu_Bati, argMaxIf(current_plan, (window_end, spark_ts_ms), junction_id = 'GS_cluster_1295374356_2042981016_968511734') AS K2_D100, argMaxIf(current_plan, (window_end, spark_ts_ms), junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336') AS K3_SalimDervisoglu_Dogu FROM junction_metrics WHERE run_id = '$run_id'",
           "refId": "A"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "fixed": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "fixed"
+                },
+                "main_priority": {
+                  "color": "blue",
+                  "index": 1,
+                  "text": "main_priority"
+                },
+                "side_priority": {
+                  "color": "orange",
+                  "index": 2,
+                  "text": "side_priority"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
     },
     {
       "id": 2,
@@ -67,7 +107,25 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "ms"
+          "unit": "none",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 2200
+              },
+              {
+                "color": "red",
+                "value": 3000
+              }
+            ]
+          }
         }
       },
       "targets": [
@@ -96,7 +154,25 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "ms"
+          "unit": "none",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 2200
+              },
+              {
+                "color": "red",
+                "value": 3000
+              }
+            ]
+          }
         }
       },
       "targets": [
@@ -135,7 +211,20 @@
           "rawSql": "SELECT count() AS degisiklik FROM signal_applied WHERE run_id = '$run_id'",
           "refId": "A"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        }
+      }
     },
     {
       "id": 5,
@@ -156,7 +245,7 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT\nmultiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS Kavsak,\nargMax(current_plan, window_end) AS Secili_Plan,\nround(argMax(avg_queue, window_end), 2) AS Kuyruk_Arac,\nround(argMax(avg_wait, window_end), 2) AS Ort_Bekleme_sn,\nround(argMax(avg_speed, window_end), 2) AS Ort_Hiz_ms,\nround(argMax(avg_occupancy, window_end), 2) AS Doluluk_Yuzde,\nargMax(vehicle_count, window_end) AS Arac_Sayisi\nFROM junction_metrics WHERE run_id = '$run_id' GROUP BY Kavsak ORDER BY Kavsak",
+          "rawSql": "SELECT multiIf(junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati', junction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100', junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu', junction_id) AS Kavsak, argMax(current_plan, (window_end, spark_ts_ms)) AS Secili_Plan, round(argMax(avg_queue, (window_end, spark_ts_ms)), 2) AS Kuyruk_Arac, round(argMax(avg_wait, (window_end, spark_ts_ms)), 2) AS Ort_Bekleme_sn, round(argMax(avg_speed, (window_end, spark_ts_ms)), 2) AS Ort_Hiz_ms, round(argMax(avg_occupancy, (window_end, spark_ts_ms)), 2) AS Doluluk_Yuzde, argMax(vehicle_count, (window_end, spark_ts_ms)) AS Arac_Sayisi FROM junction_metrics WHERE run_id = '$run_id' GROUP BY Kavsak ORDER BY Kavsak",
           "refId": "A"
         }
       ]
@@ -180,10 +269,17 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_queue FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "rawSql": "SELECT window_end AS time, if(countIf(junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708') > 0, argMaxIf(avg_queue, spark_ts_ms, junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708'), NULL) AS K1_SalimDervisoglu_Bati, if(countIf(junction_id = 'GS_cluster_1295374356_2042981016_968511734') > 0, argMaxIf(avg_queue, spark_ts_ms, junction_id = 'GS_cluster_1295374356_2042981016_968511734'), NULL) AS K2_D100, if(countIf(junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336') > 0, argMaxIf(avg_queue, spark_ts_ms, junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336'), NULL) AS K3_SalimDervisoglu_Dogu FROM junction_metrics WHERE run_id = '$run_id' GROUP BY time ORDER BY time",
           "refId": "A"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "spanNulls": true
+          }
+        }
+      }
     },
     {
       "id": 7,
@@ -204,10 +300,17 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_wait FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "rawSql": "SELECT window_end AS time, if(countIf(junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708') > 0, argMaxIf(avg_wait, spark_ts_ms, junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708'), NULL) AS K1_SalimDervisoglu_Bati, if(countIf(junction_id = 'GS_cluster_1295374356_2042981016_968511734') > 0, argMaxIf(avg_wait, spark_ts_ms, junction_id = 'GS_cluster_1295374356_2042981016_968511734'), NULL) AS K2_D100, if(countIf(junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336') > 0, argMaxIf(avg_wait, spark_ts_ms, junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336'), NULL) AS K3_SalimDervisoglu_Dogu FROM junction_metrics WHERE run_id = '$run_id' GROUP BY time ORDER BY time",
           "refId": "A"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "spanNulls": true
+          }
+        }
+      }
     },
     {
       "id": 8,
@@ -228,10 +331,17 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT window_end AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, avg_speed FROM junction_metrics WHERE run_id = '$run_id' ORDER BY time",
+          "rawSql": "SELECT window_end AS time, if(countIf(junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708') > 0, argMaxIf(avg_speed, spark_ts_ms, junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708'), NULL) AS K1_SalimDervisoglu_Bati, if(countIf(junction_id = 'GS_cluster_1295374356_2042981016_968511734') > 0, argMaxIf(avg_speed, spark_ts_ms, junction_id = 'GS_cluster_1295374356_2042981016_968511734'), NULL) AS K2_D100, if(countIf(junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336') > 0, argMaxIf(avg_speed, spark_ts_ms, junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336'), NULL) AS K3_SalimDervisoglu_Dogu FROM junction_metrics WHERE run_id = '$run_id' GROUP BY time ORDER BY time",
           "refId": "A"
         }
-      ]
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "spanNulls": true
+          }
+        }
+      }
     },
     {
       "id": 9,
@@ -245,7 +355,29 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "ms"
+          "unit": "none",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 2200
+              },
+              {
+                "color": "red",
+                "value": 3000
+              }
+            ]
+          },
+          "custom": {
+            "spanNulls": true,
+            "showPoints": "always",
+            "pointSize": 6
+          }
         }
       },
       "targets": [
@@ -257,7 +389,7 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(sim_time * 1000)) AS time, multiIf(\n  junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708', 'K1_SalimDervisoglu_Bati',\njunction_id = 'GS_cluster_1295374356_2042981016_968511734', 'K2_D100',\njunction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336', 'K3_SalimDervisoglu_Dogu',\njunction_id\n) AS kavsak, e2e_latency_ms FROM signal_applied WHERE run_id = '$run_id' ORDER BY time",
+          "rawSql": "SELECT fromUnixTimestamp64Milli(toInt64(sim_time * 1000)) AS time, if(countIf(junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708') > 0, maxIf(e2e_latency_ms, junction_id = 'GS_cluster_1690962129_2373663215_2373663216_968511708'), NULL) AS K1_SalimDervisoglu_Bati, if(countIf(junction_id = 'GS_cluster_1295374356_2042981016_968511734') > 0, maxIf(e2e_latency_ms, junction_id = 'GS_cluster_1295374356_2042981016_968511734'), NULL) AS K2_D100, if(countIf(junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336') > 0, maxIf(e2e_latency_ms, junction_id = 'GS_cluster_11599236585_11599236586_2247600934_9650156336'), NULL) AS K3_SalimDervisoglu_Dogu FROM signal_applied WHERE run_id = '$run_id' GROUP BY time ORDER BY time",
           "refId": "A"
         }
       ]
@@ -305,10 +437,14 @@
           "editorType": "sql",
           "format": 1,
           "queryType": "table",
-          "rawSql": "SELECT\nscenario AS Senaryo, control_mode AS Mod, seed AS Seed,\nround(avg_wait, 2) AS Ort_Bekleme, round(avg_travel_time, 2) AS Ort_Seyahat,\nround(avg_speed, 2) AS Ort_Hiz, round(avg_stops, 2) AS Ort_Durus,\nthroughput AS Tamamlanan, round(msgs_per_sec, 1) AS Mesaj_Sn\nFROM run_summary ORDER BY scenario, control_mode, seed",
+          "rawSql": "SELECT run_id AS Kosu, scenario AS Senaryo, control_mode AS Mod, seed AS Seed, round(avg_wait, 2) AS Ort_Bekleme, round(avg_travel_time, 2) AS Ort_Seyahat, round(avg_speed, 2) AS Ort_Hiz, round(avg_stops, 2) AS Ort_Durus, throughput AS Tamamlanan, round(msgs_per_sec, 1) AS Mesaj_Sn FROM run_summary ORDER BY finished_at DESC",
           "refId": "A"
         }
       ]
     }
-  ]
+  ],
+  "time": {
+    "from": "1970-01-01T00:00:00.000Z",
+    "to": "1970-01-01T01:00:30.000Z"
+  }
 }
