@@ -74,14 +74,14 @@ Kavşak bazlı tetiklenme dağılımı:
 
 Temel sistem gözlemleri:
 
-- **Tampon gecikmesi matematiği:** Tamponlu motorda `e2e_latency_ms` değerinin ~250 ms düzeyinden ~1873 ms düzeyine çıkması altyapı yavaşlaması değil, `window_seconds (30) + finalize_margin_seconds (30) = 60` simülasyon saniyelik pencere kesinleşme beklemesinin `realtime-factor 30` hızında ~2000 ms duvar saatine karşılık gelmesidir.
+- **Tampon gecikmesi matematiği:** Tamponlu motorda `e2e_latency_ms` değerinin ~250 ms düzeyinden ~1873 ms düzeyine çıkmasının ~1000 ms'si pencere kesinleşme beklemesidir: bitişi `window_seconds (30) + finalize_margin_seconds (30) = 60` saniye sonraya ulaşan pencere ilk ölçümüyle birlikte yayınlandığından koşul, pencere bitişinden en az 30 simülasyon saniyesi sonra sağlanır (`realtime-factor 30`). Kalan ~900 ms'nin Spark mikro-yığın çevrimi ve Kafka iletiminden geldiği değerlendirilmektedir (ayrıca ölçülmemiştir).
 - **Gereksiz anahtarlama azalması:** Yarım pencerelerin filtrelenmesiyle toplam plan geçişi **206 → 114 (-%44,7)** düşmüş, `K3_SalimDervisoglu_Dogu` üzerindeki geçişler 18 → 4 seviyesine inmiştir.
 
 ## 5. Tepkisellik – Kararlılık Ödünleşimi ve `lane_closure` Varyansı
 
 İki Docker deneyi birlikte incelendiğinde pencere tamponunun sistem davranışında belirgin bir **tepkisellik – kararlılık** ödünleşimi oluşturduğu görülmektedir:
 
-- **`normal` ve `surge` senaryoları:** 60 simülasyon saniyelik bekleme tamponu, ani kuyruk artışlarına müdahaleyi geciktirdiği için ortalama bekleme iyileşmesi `normal` senaryosunda -%26,6 → -%15,7 ve `surge` senaryosunda -%36,2 → -%22,9 düzeyine gerilemiştir.
+- **`normal` ve `surge` senaryoları:** Pencere bitişinden sonra en az 30 simülasyon saniyelik bekleme tamponu, ani kuyruk artışlarına müdahaleyi geciktirdiği için ortalama bekleme iyileşmesi `normal` senaryosunda -%26,6 → -%15,7 ve `surge` senaryosunda -%36,2 → -%22,9 düzeyine gerilemiştir.
 - **`lane_closure` senaryosu:** Şerit kapanması altındaki salınım ve tohum varyansı tampon sayesinde ciddi biçimde bastırılmıştır; bekleme standart sapması `±26.4 s` düzeyinden `±15.0 s` düzeyine inmiş, ortalama bekleme iyileşmesi **-%0,9 → -%8,4** seviyesine çıkmış ve tamamlanan yolculuk artışı **+%2,1** olmuştur.
 
 Tohum bazlı `lane_closure` karşılaştırması:

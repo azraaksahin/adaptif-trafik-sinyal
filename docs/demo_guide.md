@@ -79,7 +79,7 @@ docker exec -i clickhouse clickhouse-client --user traffic --password traffic --
 ## 6. B Planı ve Sık Sorulan Noktalar
 
 - **B planı:** Canlı koşu ortam kaynaklı yavaşlarsa ClickHouse üzerinde kalıcı olan `20261216-173922` ve `20261221-012422` deneylerine ait 36 koşu Grafana `run_id` filtresi ve `clickhouse/queries.sql` ile doğrudan sunulabilir.
-- **Gecikme neden ~1873 ms (tamponlu)?** Spark `update` modundaki yarım pencereleri elemek için eklenen `window_seconds (30) + finalize_margin_seconds (30) = 60` simülasyon saniyelik bekleme, `realtime-factor 30` hızında ~2000 ms duvar saatine karşılık gelir (tamponsuz saf akış ort. gecikmesi ~250.7 ms).
+- **Gecikme neden ~1873 ms (tamponlu)?** Spark `update` modundaki yarım pencereleri elemek için eklenen tampon, pencere bitişinden sonra en az 30 simülasyon saniyesi bekler (`realtime-factor 30` hızında ~1000 ms): bitişi 60 saniye sonraya ulaşan pencere ilk ölçümüyle birlikte yayınlanır. Kalan ~900 ms'nin Spark mikro-yığın çevrimi ve Kafka iletiminden geldiği değerlendirilmektedir (tamponsuz ort. gecikme ~250.7 ms).
 - **K1 kavşağı neden sabit kalıyor?** `K1_SalimDervisoglu_Bati` kuyruk uzunluğu 3 ardışık pencerede `high (15)` eşiğini aşmadığından `fixed` planda kalması beklenen davranıştır.
 - **Tamponun temel katkısı:** Gereksiz plan geçişleri `206 -> 114` (-%44.7) düşmüş, `lane_closure` bekleme iyileşmesi -%0.9 (`±26.4 s`) düzeyinden -%8.4 (`±15.0 s`) düzeyine yükselmiş ve `seed = 11` ışınlanmaları `8 -> 1` inmiştir.
 - **Güvenli kapatma:** Verileri korumak için `docker compose stop` tercih edilmelidir.

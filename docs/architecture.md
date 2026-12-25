@@ -64,4 +64,4 @@ flowchart LR
 | `surge` | 3 | 36 | 1908.8 | 1851.5 | 2477.0 | 1556 - 2579 |
 | `lane_closure` | 3 | 53 | 1886.4 | 1840.0 | 2418.0 | 1556 - 2528 |
 
-Tampon eklenmesiyle 60 simülasyon saniyelik kesinleşme beklemesi `realtime-factor 30` hızında ~2000 ms duvar saatine karşılık gelmiş, buna karşılık toplam plan geçişi sayısı **206 → 114** (-%44,7) seviyesine inerek yarım pencere kaynaklı erken anahtarlamalar elenmiştir.
+Tampon eklenmesiyle ortalama gecikme ~1873 ms olmuştur: `pencere_bitişi + 60` ile biten pencere ilk ölçümüyle birlikte yayınlandığından kesinleşme, pencere bitişinden en az 30 simülasyon saniyesi sonra (`realtime-factor 30` hızında ~1000 ms) gerçekleşir; kalan ~900 ms'nin Spark mikro-yığın çevrimi ve mesaj iletiminden geldiği değerlendirilmektedir. Buna karşılık toplam plan geçişi sayısı **206 → 114** (-%44,7) seviyesine inerek yarım pencere kaynaklı erken anahtarlamalar elenmiştir.
