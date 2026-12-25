@@ -82,3 +82,42 @@ WHERE (run_id LIKE '%20261216-173922' AND e2e_latency_ms >= 500)
    OR (run_id LIKE '%20261221-012422' AND e2e_latency_ms >= 2300)
 ORDER BY deney_kumesi, e2e_latency_ms DESC
 FORMAT PrettyCompact;
+
+-- 6. Senaryo ve kontrol moduna gore ortalama kuyruk uzunlugu (tekillestirilmis avg_queue)
+SELECT
+    s.deney_kumesi,
+    s.scenario AS senaryo,
+    s.control_mode AS mod,
+    count() AS kosu,
+    round(avg(w.kosu_ort_kuyruk), 2) AS ort_kuyruk,
+    round(stddevSamp(w.kosu_ort_kuyruk), 2) AS ss,
+    round(avg(w.kosu_maks_kuyruk), 2) AS ort_maks_kuyruk
+FROM (
+    SELECT
+        run_id,
+        avg(pencere_kuyruk) AS kosu_ort_kuyruk,
+        max(pencere_kuyruk) AS kosu_maks_kuyruk
+    FROM (
+        SELECT
+            run_id,
+            junction_id,
+            window_end,
+            argMax(avg_queue, spark_ts_ms) AS pencere_kuyruk
+        FROM junction_metrics
+        WHERE run_id LIKE '%20261216-173922' OR run_id LIKE '%20261221-012422'
+        GROUP BY run_id, junction_id, window_end
+    )
+    GROUP BY run_id
+) AS w
+INNER JOIN (
+    SELECT DISTINCT
+        run_id,
+        scenario,
+        control_mode,
+        if(run_id LIKE '%20261221-012422', 'tamponlu_20261221', 'tamponsuz_20261216') AS deney_kumesi
+    FROM run_summary
+    WHERE run_id LIKE '%20261216-173922' OR run_id LIKE '%20261221-012422'
+) AS s ON w.run_id = s.run_id
+GROUP BY s.deney_kumesi, s.scenario, s.control_mode
+ORDER BY s.deney_kumesi, s.scenario, s.control_mode
+FORMAT PrettyCompact;
