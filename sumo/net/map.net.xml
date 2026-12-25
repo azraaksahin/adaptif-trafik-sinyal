@@ -4,11 +4,11 @@
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <osm-files value="C:\Users\lenovo\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ba81f4d8-5561-42f5-a5c6-d094be2e9716\3b7f8a5b-52c1-4c33-9d18-dce3555e11f0\scratch-2026-12-11-144ecd\adaptif-trafik\sumo\net\izmit.osm"/>
+        <osm-files value="sumo/net/izmit.osm"/>
     </input>
 
     <output>
-        <output-file value="C:\Users\lenovo\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\ba81f4d8-5561-42f5-a5c6-d094be2e9716\3b7f8a5b-52c1-4c33-9d18-dce3555e11f0\scratch-2026-12-11-144ecd\adaptif-trafik\sumo\net\map.net.xml"/>
+        <output-file value="sumo/net/map.net.xml"/>
         <output.street-names value="true"/>
     </output>
 
